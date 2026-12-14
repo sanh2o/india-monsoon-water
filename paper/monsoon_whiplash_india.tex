@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[utf8]{inputenc}
+\title{Monsoon Whiplash and Decentralized Water-Storage Economics Across 641 Districts of India (1901--2025)}
+\author{IndiaMonsoonWater / TeraIndia Research Pipeline}
+\date{2026-12-06 01:08 UTC}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Evaluating 125 years of IMD 0.25-degree daily rainfall (1901–2025) and 75 years of 1.0-degree temperature and Hargreaves-Samani potential evapotranspiration (1951–2025) across all 641 Census 2011 districts of India, we quantify simultaneous extreme-burst intensification and intra-monsoon dry-spell stress ('monsoon whiplash'). Comparing 1996–2025 against 1951–1980, national district mean annual rainfall stands at 1271.4 mm (mean shift -0.77\%), while extreme-burst rainfall share (R95p) rose by +1.66 pp, JJAS consecutive dry days shifted by -0.77 days, and PET rose +0.86\% to 1650.1 mm/yr (P-PET = -378.7 mm/yr). Under tie-corrected Mann-Kendall testing (1951–2025), 130 districts show nominal (p<0.05) and 91 retain Benjamini-Hochberg FDR (q<0.10) increases in R95p share, 275 show FDR-significant PET increases, and 65 districts exhibit dual-significant monsoon whiplash. Over 10958 daily steps (1996–2025), a 100 m^2 roof with a 20 kL cistern supplies a 5-person household at 55 LPCD for a district mean of 217.1 days/yr (484 districts >=180 days/yr; LCOH 194.6 INR/kL; median tanker payback 12.6 years at 150 INR/kL), while 10-ha village check-dams recharge a mean of 8.7 ML/yr capturing 92.8\% of >25 mm storms.
+\end{abstract}
+
+\section{Headline Empirical Summary}
+Across 641 Census 2011 districts (635 complete IMD rainfall, 638 temperature/PET), 130 districts show nominal ($p < 0.05$) and 91 retain Benjamini--Hochberg FDR ($q < 0.10$) positive R95p share trends, 275 retain FDR-significant PET increases, and 65 exhibit dual-significant monsoon whiplash. Mean $\Delta\mathrm{R95p}$ is +1.66 pp, mean $\Delta\mathrm{CDD}_{\mathrm{JJAS}}$ is -0.77 days, mean $\mathrm{PET}$ shift is +0.86\%, and median rooftop RWH tanker payback is 12.6 years.
+
+\section{Macro-Region Summary}
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Macro-Region & Districts & Rain Mod (mm) & $\Delta$R95p (pp) & $\Delta$CDD (d) & $\Delta$PET (\%) & RWH 20kL (d) \\
+\midrule
+  Himalayan/North & 68 & 1610.1 & +2.51 & -1.91 & +0.21 & 272.8 \\
+  Indo-Gangetic Plain & 179 & 948.8 & -2.04 & -0.39 & -0.97 & 186.2 \\
+  Arid/Semi-Arid West & 62 & 838.6 & +5.66 & -2.40 & -0.06 & 154.0 \\
+  Central Highlands & 92 & 1148.8 & +2.04 & -0.43 & +0.66 & 202.9 \\
+  Peninsular/Deccan & 141 & 1345.7 & +3.70 & -0.80 & +2.88 & 228.2 \\
+  East/Northeast \& Islands & 99 & 1935.6 & +2.03 & +0.13 & +2.60 & 274.7 \\
+\bottomrule
+\end{tabular}
+\caption{Regional hydro-climatic shifts (1996--2025 vs. 1951--1980) and 20 kL RWH reliability.}
+\end{table}
+
+\section{Top 15 Monsoon-Whiplash Districts}
+\begin{table}[h]
+\centering
+\begin{tabular}{rllrrr}
+\toprule
+Rank & District & State & Whiplash $z$ & $\Delta$R95p (pp) & $\Delta$CDD (d) \\
+\midrule
+  1 & South Garo Hills & Meghalaya & +3.852 & +32.86 & +0.13 \\
+  2 & West Khasi Hills & Meghalaya & +2.123 & +19.77 & -0.77 \\
+  3 & North Goa & Goa & +1.907 & +12.57 & +0.13 \\
+  4 & South Goa & Goa & +1.635 & +12.76 & -1.20 \\
+  5 & East Khasi Hills & Meghalaya & +1.604 & +14.58 & -0.10 \\
+  6 & Leh (ladakh) & Jammu \& Kashmir & +1.558 & +11.55 & +7.70 \\
+  7 & West Garo Hills & Meghalaya & +1.527 & +13.05 & +0.97 \\
+  8 & Sivaganga & Tamil Nadu & +1.415 & +6.73 & +4.97 \\
+  9 & Kottayam & Kerala & +1.409 & +10.79 & +1.73 \\
+  10 & Viluppuram & Tamil Nadu & +1.363 & +5.09 & +5.60 \\
+  11 & Jamnagar & Gujarat & +1.361 & +17.24 & -0.93 \\
+  12 & Junagadh & Gujarat & +1.312 & +18.89 & -1.07 \\
+  13 & Idukki & Kerala & +1.279 & +12.11 & +0.23 \\
+  14 & East Garo Hills & Meghalaya & +1.262 & +13.36 & +0.37 \\
+  15 & Pathanamthitta & Kerala & +1.255 & +13.34 & -0.07 \\
+\bottomrule
+\end{tabular}
+\caption{Top 15 districts ranked by composite Monsoon Whiplash Index.}
+\end{table}
+
+\section{Top 15 Fastest Rooftop RWH Tanker-Payback Districts}
+\begin{table}[h]
+\centering
+\begin{tabular}{rllrrrr}
+\toprule
+Rank & District & State & Opt (kL) & RWH 20kL (d) & LCOH (INR/kL) & Payback (yr) \\
+\midrule
+  1 & Pathanamthitta & Kerala & 5 & 345.5 & 116.9 & 7.5 \\
+  2 & Kollam & Kerala & 5 & 342.9 & 117.9 & 7.5 \\
+  3 & Alappuzha & Kerala & 5 & 338.8 & 119.1 & 7.6 \\
+  4 & Kottayam & Kerala & 5 & 335.3 & 120.2 & 7.7 \\
+  5 & West Siang & Arunanchal Pradesh & 5 & 329.5 & 122.0 & 7.8 \\
+  6 & Idukki & Kerala & 5 & 329.3 & 121.9 & 7.8 \\
+  7 & Thiruvananthapuram & Kerala & 5 & 330.9 & 121.4 & 7.8 \\
+  8 & Ramban & Jammu \& Kashmir & 5 & 326.6 & 123.7 & 7.9 \\
+  9 & Udhampur & Jammu \& Kashmir & 5 & 328.5 & 122.7 & 7.9 \\
+  10 & Ernakulam & Kerala & 5 & 324.9 & 123.8 & 7.9 \\
+  11 & Doda & Jammu \& Kashmir & 5 & 321.5 & 125.1 & 8.0 \\
+  12 & North & Sikkim & 5 & 323.3 & 124.5 & 8.0 \\
+  13 & Upper Subansiri & Arunanchal Pradesh & 5 & 323.4 & 124.0 & 8.0 \\
+  14 & East Siang & Arunanchal Pradesh & 5 & 323.5 & 124.2 & 8.0 \\
+  15 & Reasi & Jammu \& Kashmir & 5 & 320.5 & 125.7 & 8.1 \\
+\bottomrule
+\end{tabular}
+\caption{Top 15 districts by rooftop RWH tanker-offset payback (20 kL @ 55 LPCD, 150 INR/kL).}
+\end{table}
+
+\section{Explicit Data Gaps \& Uncertainties}
+\begin{itemize}
+  \item Census 2011 matching gap (640/641 matched, 1 explicit unmatched): Data Not Available (Jammu \& Kashmir, code 0) flagged census\_matched=false without imputation.
+  \item IMD 0.25-deg mainland rain domain gap (4 island districts >0.75 deg from grid): Lakshadweep (code 587), Nicobar (code 638), North \& Middle Andaman (code 639), South Andaman (code 640).
+  \item IMD pre-2006 gauge zero-fill anomaly (2 border districts excluded from 1951–2025 shift/trend tests): Lawangtlai (Mizoram, code 287), Saiha (Mizoram, code 288).
+  \item IMD 1.0-deg temperature/PET domain gap (3 island districts): Nicobar (code 638), North \& Middle Andaman (code 639), South Andaman (code 640).
+  \item Hargreaves-Samani PET relies on daily temperature range and FAO-56 extraterrestrial radiation; wind-speed and relative-humidity trends are not explicitly parameterized.
+  \item Census 2011 household tap-water shares represent the pre-Jal Jeevan Mission (JJM) structural exposure baseline.
+\end{itemize}
+
+\end{document}

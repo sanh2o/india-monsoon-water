@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Water-Balance Simulator — IndiaMonsoonWater</title>
+  <meta name="description" content="Interactive 365-day rooftop rainwater harvesting and village check-dam managed aquifer recharge simulator across 641 Indian districts using real IMD daily rainfall profiles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <div class="brand-kicker">INTERACTIVE DAILY MASS-BALANCE · REAL IMD RAINFALL YEARS (1996–2025)</div>
+        <h1>District Daily Water-Balance Simulator</h1>
+        <p class="brand-sub">Size household rooftop cisterns and village check-dams against real IMD <strong>Driest</strong>, <strong>Median</strong>, and <strong>Extreme-Burst</strong> years for any of India’s 641 districts.</p>
+      </div>
+      <div class="masthead-stats">
+        <div class="stat-pill"><span class="stat-label">Selected District</span><span class="stat-val" id="sim-mh-dist">—</span></div>
+        <div class="stat-pill"><span class="stat-label">Active Regime</span><span class="stat-val" id="sim-mh-year">—</span></div>
+        <div class="stat-pill"><span class="stat-label">Annual Rain</span><span class="stat-val" id="sim-mh-rain">—</span></div>
+        <div class="stat-pill"><span class="stat-label">Tanker Payback</span><span class="stat-val" id="sim-mh-payback">—</span></div>
+      </div>
+    </div>
+    <nav class="chapter-nav" aria-label="IndiaMonsoonWater Views">
+      <div class="nav-links">
+        <a class="nav-tab" href="./"><span class="tab-num">01</span>641-District Atlas</a>
+        <a class="nav-tab active" href="sim.html"><span class="tab-num">02</span>Daily Simulator</a>
+        <a class="nav-tab" href="paper.html"><span class="tab-num">03</span>Research Paper</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn small ghost-light" id="btn-copy-link">Copy District Link</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="atlas-main">
+    <div id="sim-alert" class="alert-banner" role="alert" hidden></div>
+
+    <section class="grid-sim">
+      <!-- LEFT CONTROL PANEL -->
+      <aside class="card">
+        <div class="card-head">
+          <div>
+            <h3>District &amp; Design Parameters</h3>
+            <p class="card-sub">Matches Python Stage 03 daily mass-balance equations exactly.</p>
+          </div>
+          <span class="viz-tag" id="sim-census-tag">CODE —</span>
+        </div>
+
+        <div class="ctrl-group" style="margin-bottom:10px;">
+          <label for="sim-district-search">Search 641 Districts</label>
+          <input type="search" id="sim-district-search" placeholder="Type district or state name…">
+          <select id="sim-district-select" aria-label="Select District" style="margin-top:4px;"></select>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--ink-secondary);margin-bottom:4px;">Real IMD Rainfall Year Regime</div>
+          <div class="regime-tabs" id="regime-tabs">
+            <button class="regime-btn" data-regime="driest">Driest<br><span id="reg-yr-driest" class="mono">—</span></button>
+            <button class="regime-btn active" data-regime="median">Median<br><span id="reg-yr-median" class="mono">—</span></button>
+            <button class="regime-btn" data-regime="wettest">Extreme-Burst<br><span id="reg-yr-wettest" class="mono">—</span></button>
+          </div>
+        </div>
+
+        <div class="slider-stack">
+          <div class="ctrl-group">
+            <label for="sl-roof">Roof Catchment Area <span class="mono" id="val-roof">100 m²</span></label>
+            <input type="range" id="sl-roof" min="30" max="300" step="5" value="100">
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-tank">Cistern Capacity <span class="mono" id="val-tank">20 kL</span></label>
+            <input type="range" id="sl-tank" min="2" max="100" step="1" value="20">
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-hh">Household Size <span class="mono" id="val-hh">5 persons</span></label>
+            <input type="range" id="sl-hh" min="2" max="10" step="1" value="5">
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-lpcd">Daily Water Norm <span class="mono" id="val-lpcd">55 LPCD (275 L/d)</span></label>
+            <input type="range" id="sl-lpcd" min="35" max="180" step="5" value="55">
+            <div class="norm-presets">
+              <button class="btn secondary small" type="button" data-lpcd="55">55 LPCD (JJM)</button>
+              <button class="btn secondary small" type="button" data-lpcd="135">135 LPCD (Urban)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-tanker">Tanker Water Price <span class="mono" id="val-tanker">₹150 / kL</span></label>
+            <input type="range" id="sl-tanker" min="80" max="350" step="10" value="150">
+          </div>
+
+          <div class="ctrl-group">
+            <label for="sl-catchment">Check-Dam Catchment <span class="mono" id="val-catchment">10 ha</span></label>
+            <input type="range" id="sl-catchment" min="2" max="50" step="1" value="10">
+          </div>
+        </div>
+
+        <div class="dossier-section" style="font-size:12px;color:var(--ink-secondary);">
+          <strong>Physics &amp; Cost Assumptions</strong>
+          Runoff coeff <span class="mono">0.85</span> · First-flush <span class="mono">1.0 mm/rain-event</span> · CapEx <span class="mono">₹4,500/kL + ₹8,000</span> · 20-yr life @ 8% (<span class="mono">CRF=0.10185</span>) + O&amp;M <span class="mono">₹1,200/yr</span>.
+        </div>
+      </aside>
+
+      <!-- RIGHT CHARTS & KPI COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <section class="kpi-strip" style="margin-bottom:0;">
+          <div class="kpi-box accent-teal">
+            <div class="kpi-label">Reliable Supply Days</div>
+            <div class="kpi-value" id="sim-kpi-days">—</div>
+            <div class="kpi-note" id="sim-kpi-days-sub">out of 365 days/yr</div>
+          </div>
+          <div class="kpi-box accent-sage">
+            <div class="kpi-label">Harvested / Spilled</div>
+            <div class="kpi-value" id="sim-kpi-harv">—</div>
+            <div class="kpi-note" id="sim-kpi-spill">—</div>
+          </div>
+          <div class="kpi-box accent-ochre">
+            <div class="kpi-label">Levelized Cost (LCOH)</div>
+            <div class="kpi-value" id="sim-kpi-lcoh">—</div>
+            <div class="kpi-note" id="sim-kpi-capex">—</div>
+          </div>
+          <div class="kpi-box accent-terracotta">
+            <div class="kpi-label">Tanker Offset Payback</div>
+            <div class="kpi-value" id="sim-kpi-payback">—</div>
+            <div class="kpi-note" id="sim-kpi-savings">—</div>
+          </div>
+        </section>
+
+        <!-- HYDROGRAPH -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>365-Day Cistern Storage, Rainfall &amp; Overflow Hydrograph</h3>
+              <p class="card-sub" id="hydro-sub">Daily cistern volume (kL), roof inflow/spill (L/day), and deficit days across the selected IMD year.</p>
+            </div>
+            <span class="viz-tag" id="hydro-tag">365-DAY MASS BALANCE</span>
+          </div>
+          <div class="viz-box" id="sim-hydrograph"></div>
+        </div>
+
+        <!-- TANK OPTIMIZATION + CHECK DAM CARD -->
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Tank-Size Optimization Curve</h3>
+                <p class="card-sub">Reliability days &amp; tanker payback across 2–100 kL cistern sizes.</p>
+              </div>
+              <span class="viz-tag">CAPEX SWEET SPOT</span>
+            </div>
+            <div class="viz-box" id="sim-opt-curve"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Village Check-Dam MAR Capture</h3>
+                <p class="card-sub">Slope-adjusted storm capture (&gt;25 mm/d) into 15,000 m³ percolation basin.</p>
+              </div>
+              <span class="viz-tag" id="cd-slope-tag">DEM SLOPE —</span>
+            </div>
+            <div class="dossier-metrics" style="margin-bottom:10px;">
+              <div class="mini-stat"><div class="ms-l">Annual Recharge</div><div class="ms-v" id="cd-recharge">—</div><div class="ms-s">Million Litres / yr</div></div>
+              <div class="mini-stat"><div class="ms-l">Storm Runoff Captured</div><div class="ms-v" id="cd-captured">—</div><div class="ms-s">of &gt;25 mm/d runoff</div></div>
+              <div class="mini-stat"><div class="ms-l">Irrigable Rabi Area</div><div class="ms-v" id="cd-rabi">—</div><div class="ms-s">@ 300 mm crop norm</div></div>
+              <div class="mini-stat"><div class="ms-l">Check-Dam Payback</div><div class="ms-v" id="cd-payback">—</div><div class="ms-s">vs ₹12L CapEx</div></div>
+            </div>
+            <div class="viz-box" id="sim-checkdam-chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="atlas-footer">
+    <span>IndiaMonsoonWater · Client-side 365-day simulation synchronized with Stage 03 mass-conservation equations</span>
+    <span class="mono" id="sim-footer-status">Loading daily rainfall profiles…</span>
+  </footer>
+
+  <div id="d3-tooltip" class="d3-tooltip" hidden></div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="sim.js"></script>
+</body>
+</html>

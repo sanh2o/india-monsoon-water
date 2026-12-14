@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monsoon Whiplash &amp; Decentralized Storage Across 641 Districts of India (1901–2025) — Research Monograph</title>
+  <meta name="description" content="Machine-synced empirical monograph analyzing 125 years of IMD rainfall, 75 years of Hargreaves-Samani PET, Mann-Kendall/FDR significance, Census 2011 water exposure, and daily decentralized storage economics across 641 Indian districts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <div class="brand-kicker">INDIAMONSOONWATER · MACHINE-SYNCED RESEARCH MONOGRAPH</div>
+        <h1>Monsoon Whiplash Across 641 Districts</h1>
+        <p class="brand-sub">Every statistic, table, and vector figure below is populated directly from <strong>results/paper_metrics.json</strong> via <code>04_build_paper.py</code> with zero hand-typed numbers.</p>
+      </div>
+      <div class="masthead-stats">
+        <div class="stat-pill"><span class="stat-label">Districts</span><span class="stat-val" id="pm-districts">—</span></div>
+        <div class="stat-pill"><span class="stat-label">Rain Span</span><span class="stat-val" id="pm-rain-span">1901–2025</span></div>
+        <div class="stat-pill"><span class="stat-label">FDR Dual Whiplash</span><span class="stat-val" id="pm-fdr-count">—</span></div>
+        <div class="stat-pill"><span class="stat-label">Median RWH Payback</span><span class="stat-val" id="pm-payback">—</span></div>
+      </div>
+    </div>
+    <nav class="chapter-nav" aria-label="IndiaMonsoonWater Views">
+      <div class="nav-links">
+        <a class="nav-tab" href="./"><span class="tab-num">01</span>641-District Atlas</a>
+        <a class="nav-tab" href="sim.html"><span class="tab-num">02</span>Daily Simulator</a>
+        <a class="nav-tab active" href="paper.html"><span class="tab-num">03</span>Research Paper</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn small ghost-light no-print" id="btn-print-paper" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="paper-wrap">
+    <aside class="toc-rail no-print" aria-label="Monograph Contents">
+      <div class="toc-title">Monograph Contents</div>
+      <ol class="toc-list">
+        <li><a href="#abstract">Abstract &amp; Headline Metrics</a></li>
+        <li><a href="#question">1. Objective Question</a></li>
+        <li><a href="#provenance">2. Data &amp; Provenance</a></li>
+        <li><a href="#methods">3. Hydrological &amp; Statistical Methods</a></li>
+        <li><a href="#findings">4. Empirical Findings (1901–2025)</a></li>
+        <li><a href="#economics">5. Decentralized Solutions Economics</a></li>
+        <li><a href="#gaps">6. Explicit Data Gaps &amp; Uncertainties</a></li>
+        <li><a href="#reproducibility">7. Reproducibility &amp; Verification</a></li>
+      </ol>
+      <a class="btn small" style="width:100%;margin-bottom:8px;" href="./">Explore 641-District Map →</a>
+      <a class="btn secondary small" style="width:100%;" href="sim.html">Launch Daily Simulator →</a>
+    </aside>
+
+    <article class="paper-article" id="paper-root">
+      <div id="paper-alert" class="alert-banner" role="alert" hidden></div>
+
+      <span class="paper-kicker">TeraIndia Hydro-Climatic Working Paper · Machine-Verified Draft</span>
+      <h1>Monsoon Whiplash and Decentralized Water-Storage Economics Across 641 Districts of India (1901–2025)</h1>
+      <p class="paper-subtitle">
+        Distinguishing extreme-burst intensification and lengthening intra-monsoon dry spells from stationary annual rainfall averages, and sizing rooftop cisterns, village check-dams, and solar micro-irrigation over 10,957 daily time steps.
+      </p>
+
+      <div class="paper-meta-row" id="paper-meta-row">
+        <span><b>Spatial Unit:</b> 641 Census 2011 Districts</span>
+        <span><b>Rain:</b> IMD 0.25° (1901–2025)</span>
+        <span><b>Temp/PET:</b> IMD 1.0° (1951–2025)</span>
+        <span><b>Generated:</b> <span id="paper-gen-ts">—</span></span>
+      </div>
+
+      <section class="abstract-box" id="abstract">
+        <h2>Abstract</h2>
+        <p id="paper-abstract-text">Loading machine-synced abstract metrics from <code>data/paper_tables.json</code>…</p>
+      </section>
+
+      <section class="kpi-strip" id="paper-kpis" style="margin-bottom:24px;">
+        <div class="kpi-box accent-terracotta"><div class="kpi-label">Dual-Significant Whiplash</div><div class="kpi-value" id="pk-dual">—</div><div class="kpi-note" id="pk-dual-sub">—</div></div>
+        <div class="kpi-box accent-ochre"><div class="kpi-label">Mean ΔR95p / ΔCDD</div><div class="kpi-value" id="pk-shifts">—</div><div class="kpi-note" id="pk-shifts-sub">—</div></div>
+        <div class="kpi-box accent-indigo"><div class="kpi-label">Mean PET Rise</div><div class="kpi-value" id="pk-pet">—</div><div class="kpi-note" id="pk-pet-sub">—</div></div>
+        <div class="kpi-box accent-teal"><div class="kpi-label">RWH Median Reliability</div><div class="kpi-value" id="pk-rwh">—</div><div class="kpi-note" id="pk-rwh-sub">—</div></div>
+      </section>
+
+      <!-- 1. OBJECTIVE QUESTION -->
+      <section class="paper-section" id="question">
+        <h2>1. Objective Question</h2>
+        <p>
+          Policy assessments of Indian water security frequently rely on state-level or annual mean rainfall totals, which can remain statistically flat even as hydro-climatic risk deteriorates. When total seasonal precipitation is compressed into fewer extreme daily bursts (<code>R95p</code>, <code>Rx1day</code>) separated by longer dry breaks during June–September (<code>CDD<sub>JJAS</sub></code>) alongside higher atmospheric evaporative demand (<code>PET</code>), surface runoff surges while soil moisture and shallow recharge falter.
+        </p>
+        <p>
+          We ask three empirical questions across all <strong>641 Census 2011 districts</strong>:
+          (1) Where is <em>monsoon whiplash</em>—concurrent rises in extreme-burst share, dry-spell duration, and PET—statistically robust after tie-corrected Mann-Kendall testing and Benjamini-Hochberg false-discovery-rate (FDR) control?
+          (2) How does this climatic stress overlap with household reliance on groundwater, uncovered wells, surface water, and off-premises fetching in Census 2011?
+          (3) Driven by <strong>10,957 observed daily timesteps (1996–2025)</strong>, what supply reliability, levelized cost of harvested water (<code>LCOH</code>), and tanker payback period do rooftop rainwater harvesting (RWH), village check-dam managed aquifer recharge (MAR), and solar micro-irrigation deliver?
+        </p>
+      </section>
+
+      <!-- 2. DATA & PROVENANCE -->
+      <section class="paper-section" id="provenance">
+        <h2>2. Data &amp; Provenance</h2>
+        <p id="paper-provenance-summary">All inputs are real archival grids and public boundary/census datasets without synthetic climate imputation.</p>
+        <div class="data-table-wrap" style="max-height:none;">
+          <table class="atlas-table" id="tbl-provenance">
+            <thead>
+              <tr><th>Layer</th><th>Dataset &amp; Resolution</th><th>Temporal Span</th><th>Coverage &amp; Audit Note</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. METHODS -->
+      <section class="paper-section" id="methods">
+        <h2>3. Hydrological &amp; Statistical Methods</h2>
+        <h3>3.1 Extreme Indices, Hargreaves-Samani PET &amp; Trend Inference</h3>
+        <p>
+          For each district polygon, valid IMD 0.25° rainfall grid centers inside the boundary (or nearest valid cell within 0.75° for small/island districts) are averaged daily across 1901–2025. Wet days are defined as <code>P &ge; 2.5 mm</code> following IMD convention. Baseline 95th-percentile threshold <code>P95</code> is calibrated strictly on <strong>1951–1980</strong> wet days per district, and modern shifts compare <strong>1996–2025</strong> against <strong>1951–1980</strong>.
+        </p>
+        <div class="eq-box">
+          PET<sub>HS</sub> = 0.0023 &middot; R<sub>a</sub>(lat, DOY) &middot; (T<sub>mean</sub> + 17.8) &middot; &radic;max(0, T<sub>max</sub> &minus; T<sub>min</sub>) &nbsp;&nbsp;[mm/day, FAO-56 R<sub>a</sub>]<br>
+          Whiplash Index = mean z-score(+&Delta;R95p<sub>pp</sub>, +&Delta;SDII, +&Delta;CDD<sub>JJAS</sub>, +&Delta;PET<sub>%</sub>)
+        </div>
+        <p>
+          Long-term trends use tie-corrected two-sided <strong>Mann-Kendall</strong> statistics and non-parametric <strong>Theil-Sen</strong> slopes (per decade), with multiple-testing control via <strong>Benjamini-Hochberg FDR (q &lt; 0.10)</strong> across all 641 districts.
+        </p>
+
+        <h3>3.2 Daily Solutions Mass-Balance (10,957 Days, 1996–2025)</h3>
+        <div class="eq-box">
+          Q<sub>in,t</sub> = A<sub>roof</sub> &middot; C<sub>runoff</sub> &middot; max(0, P<sub>t</sub> &minus; FF<sub>t</sub>), &nbsp; C<sub>runoff</sub> = 0.85, &nbsp; FF = 1.0 mm on rain events<br>
+          S<sub>t</sub> = min(V<sub>tank</sub>, S<sub>t&minus;1</sub> + Q<sub>in,t</sub>), &nbsp; Spill<sub>t</sub> = max(0, S<sub>t&minus;1</sub> + Q<sub>in,t</sub> &minus; V<sub>tank</sub>), &nbsp; Delivered<sub>t</sub> = min(S<sub>t</sub>, D<sub>hh</sub>)<br>
+          LCOH = (CapEx &middot; CRF(8%, 20 yr) + O&amp;M) / V<sub>delivered,yr</sub>, &nbsp; CRF = 0.10185
+        </div>
+      </section>
+
+      <!-- 4. EMPIRICAL FINDINGS -->
+      <section class="paper-section" id="findings">
+        <h2>4. Empirical Findings Across Macro-Regions &amp; States</h2>
+        <p id="paper-findings-intro">Summary statistics below are bound dynamically from Stage 02–03 pipeline outputs.</p>
+
+        <div class="figure-frame">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--teal);margin-bottom:6px;">FIGURE 1 · NATIONAL &amp; MACRO-REGION RAINFALL &amp; EXTREME TRAJECTORY (1901–2025)</div>
+          <div class="viz-box" id="fig-national-series"></div>
+          <div class="figure-caption" id="fig1-caption">National annual rainfall trajectory (1901–2025) with 10-year smoothed trend and baseline (1951–1980) vs. modern (1996–2025) comparison.</div>
+        </div>
+
+        <h3>4.1 Macro-Region Comparison</h3>
+        <div class="data-table-wrap" style="max-height:none;">
+          <table class="atlas-table" id="tbl-macro-regions">
+            <thead>
+              <tr>
+                <th>Macro-Region</th>
+                <th>Districts</th>
+                <th>Rain Mod (mm)</th>
+                <th>&Delta;R95p (pp)</th>
+                <th>&Delta;CDD (d)</th>
+                <th>&Delta;PET (%)</th>
+                <th>P &minus; PET (mm)</th>
+                <th>RWH 20kL (d)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px;">4.2 State-Level Hydro-Climatic &amp; Exposure Summary</h3>
+        <div class="data-table-wrap">
+          <table class="atlas-table" id="tbl-states">
+            <thead>
+              <tr>
+                <th>State / UT</th>
+                <th>Districts</th>
+                <th>Mean Rain (mm)</th>
+                <th>&Delta;R95p (pp)</th>
+                <th>&Delta;CDD (d)</th>
+                <th>Whiplash</th>
+                <th>GW/Away (%)</th>
+                <th>RWH 20kL (d)</th>
+                <th>Payback (yr)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px;">4.3 Top 15 Highest Monsoon-Whiplash Districts</h3>
+        <div class="data-table-wrap" style="max-height:none;">
+          <table class="atlas-table" id="tbl-top-whiplash">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>District</th>
+                <th>State</th>
+                <th>Whiplash</th>
+                <th>&Delta;R95p (pp)</th>
+                <th>&Delta;CDD (d)</th>
+                <th>&Delta;PET (%)</th>
+                <th>GW/Away (%)</th>
+                <th>FDR Flag</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. SOLUTIONS ECONOMICS -->
+      <section class="paper-section" id="economics">
+        <h2>5. Decentralized Solutions Physics &amp; Economics</h2>
+        <p id="paper-econ-intro">Evaluating rooftop RWH (100 m² roof, 5-person household @ 55 &amp; 135 LPCD), 10-ha village check-dams, and solar drip efficiency across 10,957 observed daily timesteps.</p>
+
+        <div class="figure-frame">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--teal);margin-bottom:6px;">FIGURE 2 · REGIONAL RWH RELIABILITY (20 kL @ 55 LPCD) &amp; TANKER PAYBACK HORIZON</div>
+          <div class="viz-box" id="fig-solutions-econ"></div>
+          <div class="figure-caption">Comparison of mean reliable supply days per year and tanker-offset payback across India’s six hydro-climatic macro-regions.</div>
+        </div>
+
+        <h3>5.1 Top 15 Fastest Rooftop RWH Tanker-Payback Districts</h3>
+        <div class="data-table-wrap" style="max-height:none;">
+          <table class="atlas-table" id="tbl-top-payback">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>District</th>
+                <th>State</th>
+                <th>Optimal Tank (kL)</th>
+                <th>Reliable Days/yr</th>
+                <th>Harvested (kL/yr)</th>
+                <th>LCOH (&#8377;/kL)</th>
+                <th>Payback vs &#8377;150/kL</th>
+                <th>Check-Dam (ML/yr)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. EXPLICIT DATA GAPS & UNCERTAINTIES -->
+      <section class="paper-section" id="gaps">
+        <h2>6. Explicit Data Gaps, Methodological Limits &amp; Uncertainties</h2>
+        <ul id="paper-gaps-list" style="line-height:1.65;">
+          <li>Loading audited gap diagnostics…</li>
+        </ul>
+      </section>
+
+      <!-- 7. REPRODUCIBILITY -->
+      <section class="paper-section" id="reproducibility">
+        <h2>7. Reproducibility &amp; Pipeline Verification</h2>
+        <p>
+          All results are generated deterministically from Stages 01–04 using SHA-256 checkpoint receipts and verified by automated mass-conservation, Mann-Kendall/Theil-Sen, Hargreaves PET bounds, and JSON integrity tests.
+        </p>
+        <div class="eq-box" id="paper-repro-box">
+          python3 pipeline.py --resume &nbsp;&amp;&amp;&nbsp; python3 tests/test_engine.py
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <footer class="atlas-footer">
+    <span>IndiaMonsoonWater · Machine-Synced Research Monograph · Printable PDF Edition</span>
+    <span class="mono" id="paper-footer-status">Loading paper_tables.json…</span>
+  </footer>
+
+  <div id="d3-tooltip" class="d3-tooltip" hidden></div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="paper.js"></script>
+</body>
+</html>

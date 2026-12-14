@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IndiaMonsoonWater — 641-District Monsoon Whiplash &amp; Decentralized Storage Atlas</title>
+  <meta name="description" content="125-year (1901–2025) district-level empirical analysis of monsoon whiplash, PET rise, Census 2011 water exposure, and daily rooftop RWH / check-dam economics across 641 Indian districts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <div class="brand-kicker">TERAINDIA HYDROLOGY OBSERVATORY · IMD 1901–2025 · 641 DISTRICTS</div>
+        <h1>IndiaMonsoonWater</h1>
+        <p class="brand-sub">Measuring <strong>monsoon whiplash</strong> — simultaneous extreme-burst intensification and dry-spell lengthening under rising evaporative demand — and sizing decentralized storage per district.</p>
+      </div>
+      <div class="masthead-stats" id="masthead-stats">
+        <div class="stat-pill"><span class="stat-label">Districts</span><span class="stat-val" id="mh-districts">—</span></div>
+        <div class="stat-pill"><span class="stat-label">Rain Archive</span><span class="stat-val" id="mh-rain-yrs">1901–2025</span></div>
+        <div class="stat-pill"><span class="stat-label">Temp &amp; PET</span><span class="stat-val" id="mh-temp-yrs">1951–2025</span></div>
+        <div class="stat-pill"><span class="stat-label">Sim Horizon</span><span class="stat-val" id="mh-sim-days">10,957 d</span></div>
+      </div>
+    </div>
+    <nav class="chapter-nav" aria-label="IndiaMonsoonWater Views">
+      <div class="nav-links">
+        <a class="nav-tab active" href="./"><span class="tab-num">01</span>641-District Atlas</a>
+        <a class="nav-tab" href="sim.html"><span class="tab-num">02</span>Daily Simulator</a>
+        <a class="nav-tab" href="paper.html"><span class="tab-num">03</span>Research Paper</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn small ghost-light" id="hdr-sim-link" href="sim.html">Open Simulator →</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="atlas-main">
+    <div id="global-alert" class="alert-banner" role="alert" hidden></div>
+
+    <!-- EDITORIAL THESIS HEADER -->
+    <section class="story-lead">
+      <div>
+        <div class="story-kicker">Chapter 01 · Empirical Hydro-Climatic Atlas &amp; Transparency Scorecard</div>
+        <h2>Annual totals hide the crisis: India’s rain is arriving in sharper bursts separated by longer hot dry spells.</h2>
+        <p>Using 125 years of IMD 0.25° daily rainfall (1901–2025), 75 years of 1.0° temperature/Hargreaves-Samani PET (1951–2025), DataMeet 641 district boundaries, Terrarium DEM slopes, and Census 2011 drinking-water exposure, this atlas tests where monsoon whiplash is statistically significant (Mann-Kendall + Benjamini-Hochberg FDR) and where rooftop cisterns and village check-dams pay back against tanker costs.</p>
+      </div>
+      <aside class="story-callout">
+        <strong>Radical Transparency Rule</strong>
+        Every metric separates 1951–1980 baseline vs. 1996–2025 modern shifts, flags nominal <em>p &lt; 0.05</em> vs. FDR <em>q &lt; 0.10</em> significance, and leaves unmatched Census rows explicit rather than imputed.
+      </aside>
+    </section>
+
+    <!-- 4 LIVE KPI CARDS -->
+    <section class="kpi-strip" id="atlas-kpis">
+      <div class="kpi-box accent-terracotta">
+        <div class="kpi-label">Dual Whiplash Districts</div>
+        <div class="kpi-value" id="kpi-whiplash-val">—</div>
+        <div class="kpi-note" id="kpi-whiplash-note">Loading IMD shift statistics…</div>
+      </div>
+      <div class="kpi-box accent-ochre">
+        <div class="kpi-label">Mean Extreme Share Shift</div>
+        <div class="kpi-value" id="kpi-r95p-val">—</div>
+        <div class="kpi-note" id="kpi-r95p-note">ΔR95p share (1996–2025 vs 1951–1980)</div>
+      </div>
+      <div class="kpi-box accent-indigo">
+        <div class="kpi-label">GW / Distant Exposure</div>
+        <div class="kpi-value" id="kpi-exposure-val">—</div>
+        <div class="kpi-note" id="kpi-exposure-note">Census 2011 non-tap &amp; away households</div>
+      </div>
+      <div class="kpi-box accent-teal">
+        <div class="kpi-label">20 kL RWH Reliability</div>
+        <div class="kpi-value" id="kpi-rwh-val">—</div>
+        <div class="kpi-note" id="kpi-rwh-note">100 m² roof @ 55 LPCD (275 L/day)</div>
+      </div>
+    </section>
+
+    <!-- MAP + DISTRICT DOSSIER -->
+    <section class="grid-map-dossier">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>641-District Hydro-Climatic Choropleth</h3>
+            <p class="card-sub" id="map-layer-desc">Hover any district for Mann-Kendall statistics; click to lock the District Dossier.</p>
+          </div>
+          <span class="viz-tag" id="map-layer-tag">LAYER 1 / 6</span>
+        </div>
+
+        <div class="layer-pills" id="layer-pills" role="group" aria-label="Map Layers">
+          <button class="layer-btn active" data-layer="whiplash">1. Monsoon Whiplash Index</button>
+          <button class="layer-btn" data-layer="delta_r95p">2. Extreme-Burst Shift (ΔR95p)</button>
+          <button class="layer-btn" data-layer="rain_trend">3. 125-Yr Rain Trend (mm/dec)</button>
+          <button class="layer-btn" data-layer="p_minus_pet">4. Climatic Water Balance (P − PET)</button>
+          <button class="layer-btn" data-layer="gw_exposure">5. GW &amp; Distant Exposure</button>
+          <button class="layer-btn" data-layer="rwh_days">6. RWH Reliability (20 kL)</button>
+        </div>
+
+        <div class="map-stage" id="india-map-wrap">
+          <svg id="india-map-svg" viewBox="0 0 760 820" aria-label="641-District Choropleth of India"></svg>
+          <div class="map-legend-bar">
+            <div class="legend-gradient">
+              <span class="mono" id="legend-min">—</span>
+              <div class="legend-ramp" id="legend-ramp"></div>
+              <span class="mono" id="legend-max">—</span>
+            </div>
+            <span class="mono" id="legend-unit">Unit: —</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISTRICT DOSSIER PANEL -->
+      <aside class="card dossier-card" id="dossier-panel">
+        <div class="dossier-title-row">
+          <div>
+            <h3 id="dos-name">Select a district</h3>
+            <div class="dossier-sub" id="dos-sub">Click any polygon, scatter bubble, or table row</div>
+          </div>
+          <span class="pill pill-teal" id="dos-fdr-badge">—</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;" id="dos-pills"></div>
+
+        <div class="dossier-metrics" id="dos-metrics">
+          <div class="mini-stat"><div class="ms-l">Annual Rain (Mod)</div><div class="ms-v" id="dos-rain">—</div><div class="ms-s" id="dos-rain-sub">—</div></div>
+          <div class="mini-stat"><div class="ms-l">P − PET Balance</div><div class="ms-v" id="dos-balance">—</div><div class="ms-s" id="dos-pet-sub">—</div></div>
+          <div class="mini-stat"><div class="ms-l">ΔR95p / ΔCDD</div><div class="ms-v" id="dos-whiplash">—</div><div class="ms-s" id="dos-mk-sub">—</div></div>
+          <div class="mini-stat"><div class="ms-l">Optimal RWH / Payback</div><div class="ms-v" id="dos-rwh">—</div><div class="ms-s" id="dos-rwh-sub">—</div></div>
+        </div>
+
+        <div class="dossier-section">
+          <div class="dossier-section-title">
+            <span>125-Year Rainfall Trajectory (1901–2025)</span>
+            <span class="mono" id="dos-trend-label">—</span>
+          </div>
+          <div class="viz-box" id="dos-sparkline"></div>
+        </div>
+
+        <div class="dossier-section">
+          <div class="dossier-section-title">
+            <span>Census 2011 Drinking-Water Exposure</span>
+            <span class="mono" id="dos-census-status">—</span>
+          </div>
+          <div class="stacked-bar" id="dos-water-bar"></div>
+          <div class="stacked-legend" id="dos-water-legend"></div>
+        </div>
+
+        <div class="dossier-section">
+          <div class="dossier-section-title">
+            <span>RWH Reliability vs. Cistern Size (5–50 kL)</span>
+            <span class="mono">55 LPCD · 100 m²</span>
+          </div>
+          <div class="viz-box" id="dos-rwh-curve"></div>
+        </div>
+
+        <div class="dossier-section">
+          <div class="dossier-section-title">
+            <span>Village Check-Dam MAR Potential (10 ha)</span>
+            <span class="mono" id="dos-slope-label">—</span>
+          </div>
+          <div class="mini-stat" style="margin-bottom:12px;" id="dos-checkdam-box">—</div>
+          <a class="btn" style="width:100%;" id="dos-sim-link" href="sim.html">Simulate this district →</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- UNCONVENTIONAL D3 CHARTS -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Monsoon Whiplash Quadrant (ΔCDD<sub>JJAS</sub> vs. ΔR95p)</h3>
+            <p class="card-sub">Top-right quadrant: districts simultaneously getting longer JJAS dry spells AND higher extreme-burst share. Bubble size = population; click to inspect.</p>
+          </div>
+          <span class="viz-tag">641 DISTRICTS · BUBBLE</span>
+        </div>
+        <div class="legend-row" id="scatter-region-legend" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:11.5px;"></div>
+        <div class="viz-box" id="whiplash-scatter"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Macro-Region 125-Year Shifts (1901–2025)</h3>
+            <p class="card-sub">Annual regional rainfall vs. 1951–1980 baseline across India’s six hydro-climatic macro-regions with 10-year rolling mean.</p>
+          </div>
+          <span class="viz-tag">6 REGIONS · SMALL MULTIPLES</span>
+        </div>
+        <div class="multiples-grid" id="region-multiples"></div>
+      </div>
+    </section>
+
+    <!-- SEARCHABLE / SORTABLE 641-DISTRICT SCORECARD TABLE -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>641-District Radical Transparency Scorecard</h3>
+          <p class="card-sub">Filter by state or search any district. Click column headers to sort; click any row to inspect in the Dossier or export CSV.</p>
+        </div>
+        <button class="btn secondary small" id="btn-export-csv">Download CSV (Filtered)</button>
+      </div>
+
+      <div class="controls-panel">
+        <div class="ctrl-group" style="flex:2 1 260px;">
+          <label for="tbl-search">Search District or State</label>
+          <input type="search" id="tbl-search" placeholder="e.g. Pune, Jaisalmer, Cherrapunji, Kutch…">
+        </div>
+        <div class="ctrl-group">
+          <label for="tbl-state">Filter State / UT</label>
+          <select id="tbl-state">
+            <option value="">All States &amp; UTs</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="tbl-region">Macro-Region</label>
+          <select id="tbl-region">
+            <option value="">All 6 Macro-Regions</option>
+          </select>
+        </div>
+        <div class="ctrl-group" style="flex:0 0 auto;min-width:140px;">
+          <label>Showing</label>
+          <span class="mono" id="tbl-count" style="font-size:14px;padding:6px 0;">641 districts</span>
+        </div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="atlas-table" id="scorecard-table">
+          <thead>
+            <tr>
+              <th data-sort="district">District</th>
+              <th data-sort="state">State</th>
+              <th data-sort="whiplash_index">Whiplash</th>
+              <th data-sort="delta_r95p_pp">ΔR95p (pp)</th>
+              <th data-sort="delta_cdd_days">ΔCDD (d)</th>
+              <th data-sort="rain_trend_mm_dec">Trend (mm/dec)</th>
+              <th data-sort="p_minus_pet_mm">P − PET (mm)</th>
+              <th data-sort="gw_exposure_pct">GW/Away (%)</th>
+              <th data-sort="rwh_20kl_days">RWH 20kL (d/yr)</th>
+              <th data-sort="payback_yr">Payback (yr)</th>
+              <th>Sim</th>
+            </tr>
+          </thead>
+          <tbody id="scorecard-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="atlas-footer">
+    <span>IndiaMonsoonWater · IMD 0.25° Rain (1901–2025) &amp; 1.0° Temp/PET (1951–2025) · DataMeet 641 Districts · Census 2011 · Terrarium DEM z7</span>
+    <span class="mono" id="footer-status">Loading datasets…</span>
+  </footer>
+
+  <div id="d3-tooltip" class="d3-tooltip" hidden></div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
